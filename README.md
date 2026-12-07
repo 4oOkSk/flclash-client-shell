@@ -13,8 +13,7 @@ diagnostics. Example requests and credentials in tests are synthetic fixtures.
 
 ## Build
 
-Use Flutter **3.44.8**, Go **1.26.8**, and the platform's native build tools.
-Android requires JDK 17 and NDK r28c. Core source is included directly in `core/Clash.Meta`.
+Verified toolchain baseline: Flutter **3.44.8** (Dart SDK constraint in [`pubspec.yaml`](pubspec.yaml)), Go (minimum version in [`core/go.mod`](core/go.mod); verified on **1.26.8**), and the target platform's native build tools. Android requires JDK 17 and the NDK pinned in [`android/gradle/libs.versions.toml`](android/gradle/libs.versions.toml). Core source is included directly in `core/Clash.Meta`.
 
 ```sh
 python3 tool/download_geodata.py

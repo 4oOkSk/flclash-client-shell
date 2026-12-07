@@ -1,24 +1,7 @@
 # Windows self-extracting package
 
-This optional packaging template takes a Windows ZIP converted to a solid
-LZMA2/7z payload. Compile `Program.cs` with that payload and an official
-`7zr.exe` embedded as resources. Running the resulting unsigned
-executable:
+This optional packaging template converts a Windows ZIP (intermediate input only) into a solid LZMA2/7z payload and embeds it with an official `7zr.exe` into `Program.cs`.
 
-1. asks for an extraction directory, defaulting to the current user's
-   `%LOCALAPPDATA%\Programs\HarborProxy` and requests administrator permission;
-2. asks whether to create the current user's desktop `HarborProxy.lnk`;
-3. extracts the immutable 7z payload with the embedded official extractor;
-4. removes the retired `HarborProxyHelperService` during an upgrade;
-5. leaves application data under the normal per-user HarborProxy data directory.
-
-The ZIP is an intermediate build input. Installation
-uses a staged directory swap: the previous application tree is retained only
-for rollback and removed after a successful install. The bundled 7-Zip license
-is installed as `7-Zip-LICENSE.txt` beside `HarborProxy.exe`.
-
-Automated release validation may pass `--silent`, `--target <directory>`, and
-`--shortcut` or `--no-shortcut`; ordinary double-click use shows the interactive
-dialog and a completion or error message. `app.manifest` fixes the execution
-level to `requireAdministrator`, matching the elevated Windows GUI that starts
-`HarborProxyCore.exe` directly.
+- **Privileges & staged swap**: `app.manifest` requires `requireAdministrator` (matching the elevated Windows GUI that starts `HarborProxyCore.exe` directly). Installation extracts to a staged directory and swaps into the target directory (defaulting to `%LOCALAPPDATA%\Programs\HarborProxy`), retaining the previous tree only for rollback until install succeeds.
+- **Upgrade & data boundaries**: upgrades remove the retired `HarborProxyHelperService`, preserve per-user HarborProxy application data, and install `7-Zip-LICENSE.txt` beside `HarborProxy.exe`.
+- **Execution modes**: interactive double-click prompts for target directory and optional desktop `HarborProxy.lnk`; automated validation accepts `--silent`, `--target <directory>`, and `--shortcut` / `--no-shortcut`.

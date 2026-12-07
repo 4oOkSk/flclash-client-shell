@@ -12,8 +12,7 @@ Android、Linux、Windows 和 macOS。示例名称为 **HarborProxy**，应用 I
 
 ## 构建
 
-使用 Flutter **3.44.8**、Go **1.26.8** 和目标平台的原生工具链；Android 使用
-JDK 17、NDK r28c，并设置 `ANDROID_NDK`。Core 源码直接包含在 `core/Clash.Meta`。
+工具链最低要求与已验基线（Flutter / Go / JDK / NDK，Android 须设 `ANDROID_NDK`）统一见[英文构建说明](README.md#build)、[`core/go.mod`](core/go.mod) 与 [`android/gradle/libs.versions.toml`](android/gradle/libs.versions.toml)。Core 源码直接包含在 `core/Clash.Meta`。
 
 ```sh
 python3 tool/download_geodata.py
